@@ -23,14 +23,10 @@ import { COLLAB_URL, CONTACT_EMAIL } from "@/constants";
 import { cn } from "@/lib/utils";
 import type { PartnerData } from "@/types";
 import Link from "next/link";
-import {
-	PartnerCard,
-	PartnerCardAuthorImage,
-	PartnerCardAuthorName,
-	PartnerCardLogo,
-	PartnerCardQuote,
-} from "./PartnerCard";
+import { PartnerCard } from "./PartnerCard";
 import { buttonVariants } from "./ui/button";
+import { Reveal } from "./ui/reveal";
+import { SectionLabel } from "./ui/section-label";
 import { ViewContainer } from "./ui/view-container";
 
 const partnersData: PartnerData[] = [
@@ -106,16 +102,29 @@ const partnersData: PartnerData[] = [
 	},
 ];
 
+// Display order of the testimonials, arranged so the masonry columns balance.
+const partnersOrder = [2, 1, 4, 8, 0, 7, 3, 5, 9, 6];
+
 const Partners = () => {
 	return (
-		<section id="testimonials" className="py-20 md:py-28 bg-accent z-0">
+		<section
+			id="testimonials"
+			className="relative isolate border-y border-gray-900/10 bg-gray-50 py-16 md:py-24"
+		>
+			<div
+				aria-hidden
+				className="pattern-dots absolute inset-x-0 top-0 -z-10 h-72 text-gray-900/[0.14] [mask-image:linear-gradient(to_bottom,black,transparent)]"
+			/>
 			<ViewContainer>
-				<div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 md:mb-12">
+				<Reveal className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 md:mb-14">
 					<div className="max-w-2xl">
-						<h2 className="text-3xl font-semibold">
+						<SectionLabel index="03" className="text-gray-600">
+							Testimonials
+						</SectionLabel>
+						<h2 className="font-display text-[40px] md:text-[52px] leading-[1.05] font-normal tracking-[-0.01em] mt-5 md:mt-7">
 							What sponsors say
 						</h2>
-						<p className="text-gray-500 text-lg md:text-[20px] mt-3">
+						<p className="text-gray-600 text-lg leading-relaxed mt-4">
 							Developer-first companies that partnered with me and
 							the community, in their own words.
 						</p>
@@ -146,216 +155,17 @@ const Partners = () => {
 							Email me
 						</Link>
 					</div>
-				</div>
-				<div className="space-y-6">
-					<div className="grid grid-cols-1 md:grid-cols-7 gap-6">
-						<PartnerCard className="relative md:col-span-2">
-							<PartnerCardLogo
-								className="mb-6"
-								img={partnersData[1].logo}
-								title={partnersData[1].name}
-							/>
-							<PartnerCardQuote>
-								{partnersData[1].quote}
-							</PartnerCardQuote>
-							<div className="flex mt-auto absolute bottom-5 left-5 items-center gap-4">
-								<PartnerCardAuthorImage
-									img={partnersData[1].image}
-									title={partnersData[1].author}
-									className="w-10"
-								/>
-								<PartnerCardAuthorName>
-									{partnersData[1].author}{" "}
-								</PartnerCardAuthorName>
-							</div>
-						</PartnerCard>
-						<PartnerCard className="relative md:col-span-3">
-							<PartnerCardLogo
-								className="mb-6"
-								img={partnersData[4].logo}
-								title={partnersData[4].name}
-							/>
-							<PartnerCardQuote>
-								{partnersData[4].quote}
-							</PartnerCardQuote>
-							<div className="flex mt-auto absolute bottom-5 left-5 items-center gap-4">
-								<PartnerCardAuthorImage
-									img={partnersData[4].image}
-									title={partnersData[4].author}
-									className="w-10"
-								/>
-								<PartnerCardAuthorName>
-									{partnersData[4].author}{" "}
-								</PartnerCardAuthorName>
-							</div>
-						</PartnerCard>
-						<PartnerCard className="relative md:col-span-2">
-							<PartnerCardLogo
-								className="mb-6"
-								img={partnersData[3].logo}
-								title={partnersData[3].name}
-							/>
-							<PartnerCardQuote>
-								{partnersData[3].quote}
-							</PartnerCardQuote>
-							<div className="flex mt-auto absolute bottom-5 left-5 items-center gap-5">
-								<PartnerCardAuthorImage
-									img={partnersData[3].image}
-									title={partnersData[3].author}
-									className="w-10"
-								/>
-								<PartnerCardAuthorName>
-									{partnersData[3].author}{" "}
-								</PartnerCardAuthorName>
-							</div>
-						</PartnerCard>
-					</div>
-					<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-						<PartnerCard className="relative ">
-							<PartnerCardLogo
-								className="mb-6"
-								img={partnersData[2].logo}
-								title={partnersData[2].name}
-							/>
-							<PartnerCardQuote>
-								{partnersData[2].quote}
-							</PartnerCardQuote>
-							<div className="flex mt-auto absolute bottom-5 left-5 items-center gap-4">
-								<PartnerCardAuthorImage
-									img={partnersData[2].image}
-									title={partnersData[2].author}
-									className="w-10"
-								/>
-								<PartnerCardAuthorName>
-									{partnersData[2].author}{" "}
-								</PartnerCardAuthorName>
-							</div>
-						</PartnerCard>
-						<PartnerCard className="relative ">
-							<PartnerCardLogo
-								className="mb-6"
-								img={partnersData[0].logo}
-								title={partnersData[0].name}
-							/>
-							<PartnerCardQuote>
-								{partnersData[0].quote}
-							</PartnerCardQuote>
-							<div className="flex mt-auto absolute bottom-5 left-5 items-center gap-4">
-								<PartnerCardAuthorImage
-									img={partnersData[0].image}
-									title={partnersData[0].author}
-									className="w-10"
-								/>
-								<PartnerCardAuthorName>
-									{partnersData[0].author}{" "}
-								</PartnerCardAuthorName>
-							</div>
-						</PartnerCard>
-					</div>
-					<div className="grid grid-cols-1 md:grid-cols-7 gap-6">
-						<PartnerCard className="relative md:col-span-2">
-							<PartnerCardLogo
-								className="mb-6"
-								img={partnersData[5].logo}
-								title={partnersData[5].name}
-							/>
-							<PartnerCardQuote>
-								{partnersData[5].quote}
-							</PartnerCardQuote>
-							<div className="flex mt-auto absolute bottom-5 left-5 items-center gap-4">
-								<PartnerCardAuthorImage
-									img={partnersData[5].image}
-									title={partnersData[5].author}
-									className="w-10"
-								/>
-								<PartnerCardAuthorName>
-									{partnersData[5].author}{" "}
-								</PartnerCardAuthorName>
-							</div>
-						</PartnerCard>
-						<PartnerCard className="relative md:col-span-3">
-							<PartnerCardLogo
-								className="mb-6"
-								img={partnersData[6].logo}
-								title={partnersData[6].name}
-							/>
-							<PartnerCardQuote>
-								{partnersData[6].quote}
-							</PartnerCardQuote>
-							<div className="flex mt-auto absolute bottom-5 left-5 items-center gap-4">
-								<PartnerCardAuthorImage
-									img={partnersData[6].image}
-									title={partnersData[6].author}
-									className="w-10"
-								/>
-								<PartnerCardAuthorName>
-									{partnersData[6].author}{" "}
-								</PartnerCardAuthorName>
-							</div>
-						</PartnerCard>
-						<PartnerCard className="relative md:col-span-2">
-							<PartnerCardLogo
-								className="mb-6"
-								img={partnersData[9].logo}
-								title={partnersData[9].name}
-							/>
-							<PartnerCardQuote>
-								{partnersData[9].quote}
-							</PartnerCardQuote>
-							<div className="flex mt-auto absolute bottom-5 left-5 items-center gap-5">
-								<PartnerCardAuthorImage
-									img={partnersData[9].image}
-									title={partnersData[9].author}
-									className="w-10"
-								/>
-								<PartnerCardAuthorName>
-									{partnersData[9].author}{" "}
-								</PartnerCardAuthorName>
-							</div>
-						</PartnerCard>
-					</div>
-					<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-						<PartnerCard className="relative ">
-							<PartnerCardLogo
-								className="mb-6"
-								img={partnersData[8].logo}
-								title={partnersData[8].name}
-							/>
-							<PartnerCardQuote>
-								{partnersData[8].quote}
-							</PartnerCardQuote>
-							<div className="flex mt-auto absolute bottom-5 left-5 items-center gap-4">
-								<PartnerCardAuthorImage
-									img={partnersData[8].image}
-									title={partnersData[8].author}
-									className="w-10"
-								/>
-								<PartnerCardAuthorName>
-									{partnersData[8].author}{" "}
-								</PartnerCardAuthorName>
-							</div>
-						</PartnerCard>
-						<PartnerCard className="relative ">
-							<PartnerCardLogo
-								className="mb-6"
-								img={partnersData[7].logo}
-								title={partnersData[7].name}
-							/>
-							<PartnerCardQuote>
-								{partnersData[7].quote}
-							</PartnerCardQuote>
-							<div className="flex mt-auto absolute bottom-5 left-5 items-center gap-4">
-								<PartnerCardAuthorImage
-									img={partnersData[7].image}
-									title={partnersData[7].author}
-									className="w-10"
-								/>
-								<PartnerCardAuthorName>
-									{partnersData[7].author}{" "}
-								</PartnerCardAuthorName>
-							</div>
-						</PartnerCard>
-					</div>
+				</Reveal>
+				<div className="columns-1 md:columns-2 lg:columns-3 gap-6">
+					{partnersOrder.map((partnerIndex, index) => (
+						<Reveal
+							key={partnersData[partnerIndex].author}
+							delay={(index % 3) * 100}
+							className="mb-6 break-inside-avoid"
+						>
+							<PartnerCard partner={partnersData[partnerIndex]} />
+						</Reveal>
+					))}
 				</div>
 			</ViewContainer>
 		</section>

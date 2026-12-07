@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Source_Serif_4 } from "next/font/google";
+import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
@@ -9,10 +9,15 @@ import { Analytics } from "@vercel/analytics/react";
 import { Toaster } from "sonner";
 
 const fontSans = Inter({ subsets: ["latin"], variable: "--font-sans" });
-const fontSerif = Source_Serif_4({
+const fontDisplay = Instrument_Serif({
 	subsets: ["latin"],
-	style: ["italic", "normal"],
-	variable: "--font-serif",
+	weight: "400",
+	style: ["normal", "italic"],
+	variable: "--font-display",
+});
+const fontMono = JetBrains_Mono({
+	subsets: ["latin"],
+	variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
@@ -46,7 +51,8 @@ export default function RootLayout({
 				className={cn(
 					"font-sans antialiased",
 					fontSans.variable,
-					fontSerif.variable,
+					fontDisplay.variable,
+					fontMono.variable,
 				)}
 			>
 				{
@@ -57,6 +63,9 @@ export default function RootLayout({
 					// disableTransitionOnChange
 					//>
 				}
+				<noscript>
+					<style>{".reveal{opacity:1;transform:none}"}</style>
+				</noscript>
 				<Navbar />
 				{children}
 				<Footer />

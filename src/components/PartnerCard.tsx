@@ -1,78 +1,45 @@
 import { cn } from "@/lib/utils";
-import type { GeneralComponent } from "@/types";
-import Image, { type StaticImageData } from "next/image";
+import type { PartnerData } from "@/types";
+import Image from "next/image";
 
-const PartnerCard = ({ className, children, ...props }: GeneralComponent) => {
+interface PartnerCardProps extends React.HTMLAttributes<HTMLElement> {
+	partner: PartnerData;
+}
+
+const PartnerCard = ({ className, partner, ...props }: PartnerCardProps) => {
 	return (
-		<div
+		<figure
 			className={cn(
+				"flex flex-col rounded border border-gray-900/10 bg-white p-6 md:p-7 transition-colors duration-300 hover:border-gray-900/40",
 				className,
-				"rounded shadow-xl bg-white p-5 h-[380px] xl:h-[320px] max-w-[340px] md:max-w-none mx-auto",
 			)}
 			{...props}
 		>
-			{children}
-		</div>
+			<Image
+				src={partner.logo}
+				alt={partner.name}
+				className="h-8 w-auto max-w-[150px] self-start object-contain object-left"
+			/>
+			<blockquote className="mt-6 text-base md:text-[17px] leading-relaxed text-gray-800">
+				{partner.quote}
+			</blockquote>
+			<figcaption className="mt-6 flex items-center gap-3 border-t border-gray-900/10 pt-5">
+				<Image
+					src={partner.image}
+					alt={partner.author}
+					className="h-10 w-10 rounded-full object-cover"
+				/>
+				<div className="leading-tight">
+					<p className="font-medium text-gray-900">
+						{partner.author}
+					</p>
+					<p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-gray-500">
+						{partner.name}
+					</p>
+				</div>
+			</figcaption>
+		</figure>
 	);
 };
 
-const PartnerCardQuote = ({
-	className,
-	children,
-	...props
-}: GeneralComponent) => {
-	return (
-		<p
-			className={cn(className, "font-medium text-base md:text-lg")}
-			{...props}
-		>
-			{children}
-		</p>
-	);
-};
-
-const PartnerCardAuthorName = ({
-	className,
-	children,
-	...props
-}: GeneralComponent) => {
-	return (
-		<h3 className={cn(className, "")} {...props}>
-			{children}
-		</h3>
-	);
-};
-
-interface PartnerCardAuthorImageInterface {
-	className?: string;
-	img: StaticImageData;
-	title: string;
-}
-const PartnerCardAuthorImage = ({
-	className,
-	img,
-	title,
-}: PartnerCardAuthorImageInterface) => {
-	return <Image src={img} alt={title} className={cn("w-12", className)} />;
-};
-
-interface PartnerCardLogoInterface {
-	className?: string;
-	img: StaticImageData;
-	title: string;
-}
-const PartnerCardLogo = ({
-	className,
-	img,
-	title,
-}: PartnerCardLogoInterface) => {
-	return <Image src={img} alt={title} className={cn(className, "w-36")} />;
-};
-
-export {
-	PartnerCard,
-	PartnerCardQuote,
-	PartnerCardAuthorImage,
-	PartnerCardAuthorName,
-	PartnerCardLogo,
-};
+export { PartnerCard };
