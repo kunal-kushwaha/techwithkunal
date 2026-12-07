@@ -1,9 +1,8 @@
 "use client";
-import { usePathname } from "next/navigation";
 import { type Dispatch, type SetStateAction, useState } from "react";
 
 import { logoType } from "@/assets";
-import { NAV_LINKS, NAV_LINKS_COURSE, NAV_LINKS_COURSES } from "@/constants";
+import { NAV_LINKS } from "@/constants";
 import { cn } from "@/lib/utils";
 import type { NavLinksType, NavbarProps } from "@/types";
 import { Cross2Icon, HamburgerMenuIcon } from "@radix-ui/react-icons";
@@ -56,6 +55,13 @@ const NavLinks = ({
 						buttonVariants({ variant: "default", size: "default" }),
 						"w-full md:w-auto",
 					)}
+					onClick={() => setIsOpen(false)}
+					target={navLinks.cta.openInNewPage ? "_blank" : undefined}
+					rel={
+						navLinks.cta.openInNewPage
+							? "noreferrer noopener"
+							: undefined
+					}
 				>
 					{navLinks.cta.name}
 				</Link>
@@ -65,7 +71,6 @@ const NavLinks = ({
 );
 
 const Navbar = ({ className, ...props }: NavbarProps) => {
-	const pathname = usePathname();
 	const [isOpen, setIsOpen] = useState(false);
 
 	return (
@@ -96,25 +101,11 @@ const Navbar = ({ className, ...props }: NavbarProps) => {
 				>
 					{isOpen ? <Cross2Icon /> : <HamburgerMenuIcon />}
 				</Button>
-				{pathname === "/courses" ? (
-					<NavLinks
-						navLinks={NAV_LINKS_COURSES}
-						isOpen={isOpen}
-						setIsOpen={setIsOpen}
-					/>
-				) : /^\/courses\/.*/.test(pathname) ? (
-					<NavLinks
-						navLinks={NAV_LINKS_COURSE}
-						isOpen={isOpen}
-						setIsOpen={setIsOpen}
-					/>
-				) : (
-					<NavLinks
-						navLinks={NAV_LINKS}
-						isOpen={isOpen}
-						setIsOpen={setIsOpen}
-					/>
-				)}
+				<NavLinks
+					navLinks={NAV_LINKS}
+					isOpen={isOpen}
+					setIsOpen={setIsOpen}
+				/>
 			</ViewContainer>
 		</nav>
 	);

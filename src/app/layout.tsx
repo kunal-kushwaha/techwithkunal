@@ -18,12 +18,12 @@ const fontSerif = Source_Serif_4({
 export const metadata: Metadata = {
 	title: "Kunal Kushwaha",
 	description:
-		"Kunal is Senior Developer Advocate at CAST AI, CNCF Ambassador and a GitHub star.",
+		"Kunal Kushwaha is the founder of WeMakeDevs, a CNCF Ambassador and a GitHub Star who has taught millions of developers on YouTube.",
 	metadataBase: new URL("https://techwithkunal.com"),
 	openGraph: {
 		title: "Kunal Kushwaha",
 		description:
-			"Kunal is Senior Developer Advocate at CAST AI, CNCF Ambassador and a GitHub star.",
+			"Kunal Kushwaha is the founder of WeMakeDevs, a CNCF Ambassador and a GitHub Star who has taught millions of developers on YouTube.",
 		url: "https://techwithkunal.com",
 		siteName: "Kunal Kushwaha",
 		images: {

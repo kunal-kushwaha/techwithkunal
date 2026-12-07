@@ -1,6 +1,4 @@
-import { header, headerUnderline } from "@/assets";
-import About from "@/components/About";
-import Courses from "@/components/Courses";
+import { header } from "@/assets";
 import {
 	Header,
 	HeaderCta,
@@ -11,101 +9,96 @@ import {
 import Newsletter from "@/components/Newsletter";
 import Partners from "@/components/Partners";
 import Sponsorships from "@/components/Sponsorships";
-// import Testimonials from '@/components/Testimonials';
+import WeMakeDevs from "@/components/WeMakeDevs";
+import YouTube from "@/components/YouTube";
 import { buttonVariants } from "@/components/ui/button";
-// import { TESTIMONIALS_HOME } from '@/constants';
+import { ViewContainer } from "@/components/ui/view-container";
+import { STATS, WEMAKEDEVS_URL, YOUTUBE_URL } from "@/constants";
 import { cn } from "@/lib/utils";
-import { ArrowDown } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
+
+const linkClass = "underline hover:no-underline";
 
 export default function Home() {
 	return (
-		<div>
+		<main>
 			<Header>
 				<HeaderTitle>
-					Teaching millions how to{" "}
-					<span className="relative inline-block">
-						code
-						{/* <Image
-							src={headerUnderline}
-							alt="Header underline"
-							className="absolute -bottom-1 md:-bottom-2 lg:-bottom-3 left-0 w-full"
-						/> */}
-					</span>{" "}
-					and helping businesses{" "}
-					<span className="relative inline-block">
-						scale
-						{/* <Image
-							src={headerUnderline}
-							alt="Header underline"
-							className="absolute -bottom-1 md:-bottom-2 lg:-bottom-3 left-0 w-full scale-x-[-1] opacity-80"
-						/> */}
-					</span>
-					.
+					Teaching millions how to code and helping businesses scale.
 				</HeaderTitle>
 				<HeaderDescription>
-					Kunal Kushwaha is a Senior Developer Advocate at{" "}
+					Kunal Kushwaha is the founder of{" "}
 					<Link
-						href="https://cast.ai/?ref_id=289"
-						className="underline hover:no-underline"
-						target="_blank"
-						rel="noreferrer noopener"
-					>
-						CAST AI
-					</Link>
-					, where he leads developer relations in the EMEA region,
-					focusing on cloud-native technologies and AI, helping
-					companies modernize their infrastructure and adopt
-					innovative solutions. He is also the founder of{" "}
-					<Link
-						href="https://www.wemakedevs.org"
-						className="underline hover:no-underline"
+						href={WEMAKEDEVS_URL}
+						className={linkClass}
 						target="_blank"
 						rel="noreferrer noopener"
 					>
 						WeMakeDevs
 					</Link>
-					, a community initiative where he mentors individuals in
-					tech. His educational content on{" "}
+					, a CNCF Ambassador, a GitHub Star and a TEDx speaker who
+					has taught millions of developers on{" "}
 					<Link
-						href="https://www.youtube.com/@KunalKushwaha"
-						className="underline hover:no-underline"
+						href={YOUTUBE_URL}
+						className={linkClass}
 						target="_blank"
 						rel="noreferrer noopener"
 					>
 						YouTube
 					</Link>{" "}
-					has been watched by millions. A passionate advocate for open
-					source, Kunal regularly speaks at industry conferences on
-					cloud, AI, and developer growth.
+					and built a global community of over 2 million tech
+					enthusiasts. He has served as a Global Field CTO, led
+					Developer Relations teams at tech unicorns, and keynoted
+					KubeCon + CloudNativeCon in Europe and India. Today he
+					advises companies on their cloud-native and AI journeys,
+					go-to-market strategy, and scaling developer ecosystems.
 				</HeaderDescription>
 				<HeaderCta>
 					<Link
-						href="#about"
+						href="#newsletter"
 						className={cn(
 							buttonVariants({ variant: "outline", size: "lg" }),
 						)}
 					>
-						<ArrowDown /> Know more
+						Join the newsletter
 					</Link>
 					<Link
-						href="mailto:kunal@wemakedevs.org"
+						href={YOUTUBE_URL}
+						target="_blank"
+						rel="noreferrer noopener"
 						className={cn(
 							buttonVariants({ variant: "default", size: "lg" }),
 						)}
 					>
-						Get in touch
+						Watch on YouTube
 					</Link>
 				</HeaderCta>
 				<HeaderImage src={header} alt="Kunal Kushwaha" />
 			</Header>
-			<About />
-			<Courses />
+			<section aria-label="Highlights" className="pb-16 md:pb-20">
+				<ViewContainer>
+					<dl className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+						{STATS.map(stat => (
+							<div
+								key={stat.label}
+								className="flex flex-col px-6 py-6 md:py-8 border-2 border-gray-100 bg-gray-50 rounded-xl"
+							>
+								<dt className="text-gray-500 text-sm md:text-base">
+									{stat.label}
+								</dt>
+								<dd className="text-3xl md:text-4xl font-semibold mt-1 md:mt-2 order-first">
+									{stat.value}
+								</dd>
+							</div>
+						))}
+					</dl>
+				</ViewContainer>
+			</section>
+			<YouTube />
 			<Sponsorships />
 			<Partners />
-			{/* <Testimonials testimonials={TESTIMONIALS_HOME} /> */}
+			<WeMakeDevs />
 			<Newsletter />
-		</div>
+		</main>
 	);
 }

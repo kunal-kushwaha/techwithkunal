@@ -19,7 +19,10 @@ import {
 	wilcoAuthor,
 	wilcoLogo,
 } from "@/assets/testimonials";
+import { COLLAB_URL, CONTACT_EMAIL } from "@/constants";
+import { cn } from "@/lib/utils";
 import type { PartnerData } from "@/types";
+import Link from "next/link";
 import {
 	PartnerCard,
 	PartnerCardAuthorImage,
@@ -27,6 +30,7 @@ import {
 	PartnerCardLogo,
 	PartnerCardQuote,
 } from "./PartnerCard";
+import { buttonVariants } from "./ui/button";
 import { ViewContainer } from "./ui/view-container";
 
 const partnersData: PartnerData[] = [
@@ -104,8 +108,45 @@ const partnersData: PartnerData[] = [
 
 const Partners = () => {
 	return (
-		<section id="partners" className="py-28 scroll-m-[100px] bg-accent z-0">
+		<section id="testimonials" className="py-20 md:py-28 bg-accent z-0">
 			<ViewContainer>
+				<div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 md:mb-12">
+					<div className="max-w-2xl">
+						<h2 className="text-3xl font-semibold">
+							What sponsors say
+						</h2>
+						<p className="text-gray-500 text-lg md:text-[20px] mt-3">
+							Developer-first companies that partnered with me and
+							the community, in their own words.
+						</p>
+					</div>
+					<div className="flex flex-col sm:flex-row gap-3 shrink-0">
+						<Link
+							href={COLLAB_URL}
+							target="_blank"
+							rel="noreferrer noopener"
+							className={cn(
+								buttonVariants({
+									variant: "default",
+									size: "lg",
+								}),
+							)}
+						>
+							Book a call
+						</Link>
+						<Link
+							href={`mailto:${CONTACT_EMAIL}`}
+							className={cn(
+								buttonVariants({
+									variant: "outline",
+									size: "lg",
+								}),
+							)}
+						>
+							Email me
+						</Link>
+					</div>
+				</div>
 				<div className="space-y-6">
 					<div className="grid grid-cols-1 md:grid-cols-7 gap-6">
 						<PartnerCard className="relative md:col-span-2">
