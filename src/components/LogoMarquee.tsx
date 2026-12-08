@@ -1,26 +1,44 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import {
-	bootdevLogo,
-	kodecloudLogo,
-	komodorLogo,
+	anthropicLogo,
+	awsLogo,
+	brightdataLogo,
+	cerebrasLogo,
+	clineLogo,
+	coderabbitLogo,
+	githubLogo,
+	kestraLogo,
 	kubesphereLogo,
-	riseinLogo,
-	slashdataLogo,
-	streamLogo,
+	metaLogo,
+	openaiLogo,
+	sarvamLogo,
 	teleportLogo,
-	wilcoLogo,
-} from "@/assets/testimonials";
+	togetheraiLogo,
+	zohoLogo,
+} from "@/assets/logos";
 
-const logos = [
-	{ name: "Teleport", img: teleportLogo },
-	{ name: "Kode Kloud", img: kodecloudLogo },
-	{ name: "Stream", img: streamLogo },
-	{ name: "Boot Dev", img: bootdevLogo },
-	{ name: "Kubesphere", img: kubesphereLogo },
-	{ name: "Komodor", img: komodorLogo },
-	{ name: "Wilco", img: wilcoLogo },
-	{ name: "Rise in", img: riseinLogo },
-	{ name: "Slash Data", img: slashdataLogo },
+/**
+ * Every logo is drawn at the same width; `scale` evens out the optical weight
+ * of marks with different proportions (a square mark reads heavier than a
+ * long wordmark). Biggest names first, since they are read before the strip
+ * has moved.
+ */
+const logos: { name: string; img: StaticImageData; scale: number }[] = [
+	{ name: "GitHub", img: githubLogo, scale: 0.9 },
+	{ name: "Meta", img: metaLogo, scale: 1 },
+	{ name: "AWS", img: awsLogo, scale: 0.55 },
+	{ name: "OpenAI", img: openaiLogo, scale: 0.85 },
+	{ name: "Anthropic", img: anthropicLogo, scale: 1.25 },
+	{ name: "Zoho", img: zohoLogo, scale: 0.7 },
+	{ name: "Cerebras", img: cerebrasLogo, scale: 0.8 },
+	{ name: "Teleport", img: teleportLogo, scale: 1 },
+	{ name: "Together AI", img: togetheraiLogo, scale: 1.1 },
+	{ name: "CodeRabbit", img: coderabbitLogo, scale: 1.2 },
+	{ name: "Sarvam", img: sarvamLogo, scale: 0.8 },
+	{ name: "KubeSphere", img: kubesphereLogo, scale: 1 },
+	{ name: "Bright Data", img: brightdataLogo, scale: 1 },
+	{ name: "Cline", img: clineLogo, scale: 0.9 },
+	{ name: "Kestra", img: kestraLogo, scale: 1 },
 ];
 
 const LogoMarquee = () => {
@@ -34,11 +52,18 @@ const LogoMarquee = () => {
 						className="flex shrink-0 items-center"
 					>
 						{logos.map(logo => (
-							<li key={logo.name} className="mx-7 md:mx-10">
+							<li
+								key={logo.name}
+								className="mx-6 flex h-10 items-center md:mx-8"
+							>
 								<Image
 									src={logo.img}
 									alt={copy === 0 ? logo.name : ""}
-									className="h-7 md:h-8 w-auto max-w-[140px] object-contain opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0"
+									sizes="112px"
+									className="w-24 md:w-28 opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0"
+									style={{
+										transform: `scale(${logo.scale})`,
+									}}
 								/>
 							</li>
 						))}

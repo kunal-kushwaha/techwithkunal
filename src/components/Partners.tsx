@@ -1,24 +1,31 @@
 import Link from "next/link";
 import {
-	bootdevAuthor,
-	bootdevLogo,
-	kodecloudAuthor,
-	kodecloudLogo,
-	komodorAuthor,
-	komodorLogo,
-	kubesphereAuthor,
-	kubesphereAuthor2,
+	accomplishLogo,
+	cerebrasLogo,
+	coderabbitLogo,
+	coralLogo,
 	kubesphereLogo,
-	riseinAuthor,
+	metaLogo,
 	riseinLogo,
-	slashdataAuthor,
-	slashdataLogo,
-	streamAuthor,
-	streamLogo,
-	teleportAuthor,
+	tamboLogo,
 	teleportLogo,
-	wilcoAuthor,
 	wilcoLogo,
+	zeropsLogo,
+	zohoLogo,
+} from "@/assets/logos";
+import {
+	accomplishAuthor,
+	cerebrasAuthor,
+	coderabbitAuthor,
+	coralAuthor,
+	kubesphereAuthor,
+	metaAuthor,
+	riseinAuthor,
+	tamboAuthor,
+	teleportAuthor,
+	wilcoAuthor,
+	zeropsAuthor,
+	zohoAuthor,
 } from "@/assets/testimonials";
 import { COLLAB_URL, CONTACT_EMAIL } from "@/constants";
 import { cn } from "@/lib/utils";
@@ -29,20 +36,23 @@ import { Reveal } from "./ui/reveal";
 import { SectionLabel } from "./ui/section-label";
 import { ViewContainer } from "./ui/view-container";
 
+// Sources: the testimonials on techwithkunal.com and wemakedevs.org.
 const partnersData: PartnerData[] = [
 	{
-		image: bootdevAuthor,
-		logo: bootdevLogo,
-		author: "Lane",
-		name: "Boot Dev",
-		quote: "Fantastic, looking forward to more. I think you're doing great, I'd love to continue swinging by the channel whenever you feel it's appropriate. Boot.dev has a YouTube channel now, so I'd love to have you on there as well.",
+		image: cerebrasAuthor,
+		logo: cerebrasLogo,
+		author: "Sarah Chieng",
+		role: "Head of DevX, Cerebras",
+		name: "Cerebras",
+		quote: "5,500+ participants and 7,000+ API signups in a single hackathon. The energy from the community was unreal, and developers picked up Cerebras tech incredibly fast.",
 	},
 	{
-		image: kodecloudAuthor,
-		logo: kodecloudLogo,
-		author: "Prabhjyot Kaur",
-		name: "Kode Kloud",
-		quote: "Excellent! So there was a sudden spike in audience from YT redirected to our site after the collaboration and that was really good to see.",
+		image: metaAuthor,
+		logo: metaLogo,
+		author: "Yash Khare",
+		role: "Partner Engineer, GenAI, Meta",
+		name: "Meta",
+		quote: "A fantastic platform for developers to showcase their skills and learn from each other. A great opportunity to share hackathon strategies and AI career advice with an eager community.",
 	},
 	{
 		image: teleportAuthor,
@@ -52,11 +62,20 @@ const partnersData: PartnerData[] = [
 		quote: "Partnering with Kunal and his community was one of the highlights for the Teleport team this year. The quality of content is top-notch, the community engagement is very high, and the ROI is there to prove it. It brought in 10K+ new web sessions and 100+ downloads with majority being new users.",
 	},
 	{
-		image: wilcoAuthor,
-		logo: wilcoLogo,
-		author: "Alexandra Macias",
-		name: "Wilco",
-		quote: "It was extremely successful. We got around 1700 signups through our campaigns. Thank you for everything, Kunal. You have a wonderful community.",
+		image: coderabbitAuthor,
+		logo: coderabbitLogo,
+		author: "Aravind Putrevu",
+		role: "VP of Growth, CodeRabbit",
+		name: "CodeRabbit",
+		quote: "Developers tried CodeRabbit, loved it, and told others about it. The awareness we gained in the developer community was beyond anything we expected. The community genuinely cared about what we're building.",
+	},
+	{
+		image: tamboAuthor,
+		logo: tamboLogo,
+		author: "Michael Magan",
+		role: "CEO, Tambo",
+		name: "Tambo",
+		quote: "7,000+ GitHub stars in a single week and thousands of active builders in our Discord. The quality of projects was incredible. They don't just run events, they build movements.",
 	},
 	{
 		image: kubesphereAuthor,
@@ -66,18 +85,28 @@ const partnersData: PartnerData[] = [
 		quote: "It's been a great feeling to collaborate with Kunal and his community, and he has made the entire process a pleasure. Kunal has made great contributions to letting more people know the benefits of our services and increase our user base. We got over 11K stars and 5K signups.",
 	},
 	{
-		image: kubesphereAuthor2,
-		logo: kubesphereLogo,
-		author: "Calvin Yu",
-		name: "Kubesphere",
-		quote: "Very efficient, smooth communication and focused work. 15+ twitter followers and 30 + starts in two days!",
+		image: accomplishAuthor,
+		logo: accomplishLogo,
+		author: "Or Hiltch",
+		role: "CEO, Accomplish",
+		name: "Accomplish",
+		quote: "5,000+ GitHub stars in a week and a flood of PRs from real contributors. Bugs squashed and new features shipped faster than we ever imagined.",
 	},
 	{
-		image: komodorAuthor,
-		logo: komodorLogo,
-		author: "Udi Hofesh",
-		name: "Komodor",
-		quote: "AMAZING!!! After every activity with Kunal my community grows by 100s and the same goes for GH stars!",
+		image: zohoAuthor,
+		logo: zohoLogo,
+		author: "Sanjana Apparao",
+		role: "Developer Engagement, Zoho",
+		name: "Zoho",
+		quote: "The energy from the community was infectious. The enthusiasm, conversations, and genuine passion for technology made the WeMakeDevs meetup in Belgium a memorable one for us.",
+	},
+	{
+		image: coralAuthor,
+		logo: coralLogo,
+		author: "James Summerfield",
+		role: "Co-founder & CTO, Coral",
+		name: "Coral",
+		quote: "5,000+ participants, a massive spike in GitHub stars, and 270 merged PRs of real, production-ready features. One of our most successful GTM initiatives to date.",
 	},
 	{
 		image: riseinAuthor,
@@ -87,23 +116,21 @@ const partnersData: PartnerData[] = [
 		quote: "He delivered more than he promised. I am absolutely happy and would keep working with him on a regular basis. It brought in 2000+ signups for our web3 bootcamp!",
 	},
 	{
-		image: streamAuthor,
-		logo: streamLogo,
-		author: "Kimmy Leslie",
-		name: "Stream",
-		quote: "We've worked on various collaborations with Kunal's community, all of which have been an extraordinary and profitable experience. Kunal's interest to detail, clear expectations, and innovative work paired with his reach is a fantastic equation. The partnership brought in 100+ chat trials in Q4!",
+		image: zeropsAuthor,
+		logo: zeropsLogo,
+		author: "Francesco Ciulla",
+		role: "Head of Developer Relations, Zerops",
+		name: "Zerops",
+		quote: "In just three days: 1,000+ new sign-ups, 10,000+ build and deployment pipelines, and 250+ valid projects. A great real-world stress test for the platform.",
 	},
 	{
-		image: slashdataAuthor,
-		logo: slashdataLogo,
-		author: "Nurpari Damirova",
-		name: "Slash Data",
-		quote: "The collab was smooth and very fruitful! We got 283 qualified responses for our survey!",
+		image: wilcoAuthor,
+		logo: wilcoLogo,
+		author: "Alexandra Macias",
+		name: "Wilco",
+		quote: "It was extremely successful. We got around 1700 signups through our campaigns. Thank you for everything, Kunal. You have a wonderful community.",
 	},
 ];
-
-// Display order of the testimonials, arranged so the masonry columns balance.
-const partnersOrder = [2, 1, 4, 8, 0, 7, 3, 5, 9, 6];
 
 const Partners = () => {
 	return (
@@ -157,13 +184,13 @@ const Partners = () => {
 					</div>
 				</Reveal>
 				<div className="columns-1 md:columns-2 lg:columns-3 gap-6">
-					{partnersOrder.map((partnerIndex, index) => (
+					{partnersData.map((partner, index) => (
 						<Reveal
-							key={partnersData[partnerIndex].author}
+							key={partner.author}
 							delay={(index % 3) * 100}
 							className="mb-6 break-inside-avoid"
 						>
-							<PartnerCard partner={partnersData[partnerIndex]} />
+							<PartnerCard partner={partner} />
 						</Reveal>
 					))}
 				</div>

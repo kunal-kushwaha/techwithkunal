@@ -60,4 +60,6 @@ export type PartnerData = {
 	name: string;
 	quote: string;
 	author: string;
+	/** The author's title, shown in place of the company name when set. */
+	role?: string;
 };

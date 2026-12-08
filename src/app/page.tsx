@@ -1,4 +1,4 @@
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { header } from "@/assets";
 import {
@@ -21,7 +21,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { ViewContainer } from "@/components/ui/view-container";
 import WeMakeDevs from "@/components/WeMakeDevs";
 import YouTube from "@/components/YouTube";
-import { STATS, WEMAKEDEVS_URL, YOUTUBE_URL } from "@/constants";
+import { COLLAB_URL, STATS, WEMAKEDEVS_URL, YOUTUBE_URL } from "@/constants";
 import { cn } from "@/lib/utils";
 
 const linkClass =
@@ -69,7 +69,7 @@ export default function Home() {
 					</HeaderDescription>
 					<HeaderCta>
 						<Link
-							href="#newsletter"
+							href="#sponsorships"
 							className={cn(
 								buttonVariants({
 									variant: "outline",
@@ -78,11 +78,11 @@ export default function Home() {
 								"group",
 							)}
 						>
-							Join the newsletter
-							<ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+							Learn more
+							<ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
 						</Link>
 						<Link
-							href={YOUTUBE_URL}
+							href={COLLAB_URL}
 							target="_blank"
 							rel="noreferrer noopener"
 							className={cn(
@@ -90,10 +90,11 @@ export default function Home() {
 									variant: "default",
 									size: "lg",
 								}),
+								"group",
 							)}
 						>
-							<Play className="h-4 w-4 fill-current" />
-							Watch on YouTube
+							Work with me
+							<ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
 						</Link>
 					</HeaderCta>
 				</HeaderContent>

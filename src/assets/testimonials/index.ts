@@ -1,42 +1,27 @@
-import bootdevAuthor from "./bootdev_author.png";
-import bootdevLogo from "./bootdev_company.png";
-
-import kodecloudAuthor from "./kodecloud_author.png";
-import kodecloudLogo from "./kodecloud_company.svg";
-import komodorAuthor from "./komodor_author.png";
-import komodorLogo from "./komodor_company.svg";
+import accomplishAuthor from "./accomplish_author.webp";
+import cerebrasAuthor from "./cerebras_author.webp";
+import coderabbitAuthor from "./coderabbit_author.webp";
+import coralAuthor from "./coral_author.webp";
 import kubesphereAuthor from "./kubesphere_author.png";
-import kubesphereAuthor2 from "./kubesphere_author2.png";
-import kubesphereLogo from "./kubesphere_company.svg";
+import metaAuthor from "./meta_author.webp";
 import riseinAuthor from "./risein_author.png";
-import riseinLogo from "./risein_company.svg";
-import slashdataAuthor from "./slashdata_author.png";
-import slashdataLogo from "./slashdata_company.svg";
-import streamAuthor from "./stream_author.png";
-import streamLogo from "./stream_company.svg";
+import tamboAuthor from "./tambo_author.webp";
 import teleportAuthor from "./teleport_author.png";
-import teleportLogo from "./teleport_company.svg";
 import wilcoAuthor from "./wilco_author.png";
-import wilcoLogo from "./wilco_company.png";
+import zeropsAuthor from "./zerops_author.webp";
+import zohoAuthor from "./zoho_author.webp";
 
 export {
-	bootdevAuthor,
-	bootdevLogo,
-	kodecloudAuthor,
-	kodecloudLogo,
-	komodorAuthor,
-	komodorLogo,
+	accomplishAuthor,
+	cerebrasAuthor,
+	coderabbitAuthor,
+	coralAuthor,
 	kubesphereAuthor,
-	kubesphereAuthor2,
-	kubesphereLogo,
+	metaAuthor,
 	riseinAuthor,
-	riseinLogo,
-	slashdataAuthor,
-	slashdataLogo,
-	streamAuthor,
-	streamLogo,
+	tamboAuthor,
 	teleportAuthor,
-	teleportLogo,
 	wilcoAuthor,
-	wilcoLogo,
+	zeropsAuthor,
+	zohoAuthor,
 };

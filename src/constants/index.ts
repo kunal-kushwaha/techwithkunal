@@ -7,10 +7,10 @@ export const COLLAB_URL = "https://zcal.co/kunal/collabs";
 
 // Source: https://wemakedevs.org/founder
 export const STATS = [
-	{ value: "2M+", label: "YouTube subscribers" },
+	{ value: "1M+", label: "YouTube subscribers" },
 	{ value: "75M+", label: "YouTube views" },
-	{ value: "200+", label: "Companies worked with" },
-	{ value: "80+", label: "Tech talks & keynotes" },
+	{ value: "400+", label: "Companies worked with" },
+	{ value: "100+", label: "Talks & keynotes" },
 ];
 
 export const NAV_LINKS: NavLinksType = {
@@ -19,7 +19,6 @@ export const NAV_LINKS: NavLinksType = {
 		{ name: "Sponsorships", url: "#sponsorships" },
 		{ name: "Testimonials", url: "#testimonials" },
 		{ name: "WeMakeDevs", url: "#wemakedevs" },
-		{ name: "Newsletter", url: "#newsletter" },
 	],
 	cta: { name: "Work with me", url: COLLAB_URL, openInNewPage: true },
 };

@@ -34,7 +34,7 @@ const PartnerCard = ({ className, partner, ...props }: PartnerCardProps) => {
 						{partner.author}
 					</p>
 					<p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-gray-500">
-						{partner.name}
+						{partner.role ?? partner.name}
 					</p>
 				</div>
 			</figcaption>

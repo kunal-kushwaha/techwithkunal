@@ -18,7 +18,7 @@ const offerings = [
 		icon: Rss,
 		title: "Dynamic content creation",
 		description:
-			"Leveraging my 700,000+ YouTube subscribers, I create engaging video content and write insightful blog posts, including newsletters. These platforms are perfect for educating the community about your projects and initiatives.",
+			"Leveraging my 1M+ YouTube subscribers, I create engaging video content and write insightful blog posts, including newsletters. These platforms are perfect for educating the community about your projects and initiatives.",
 	},
 	{
 		icon: Zap,
