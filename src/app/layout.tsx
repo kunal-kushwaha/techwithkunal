@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/react";
+import { Toaster } from "sonner";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 // import { ThemeProvider } from '@/components/theme-provider';
 import { cn } from "@/lib/utils";
-import { Analytics } from "@vercel/analytics/react";
-import { Toaster } from "sonner";
 
 const fontSans = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const fontDisplay = Instrument_Serif({

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 import type {
 	GeneralComponentWithChild,
@@ -7,7 +8,6 @@ import type {
 	HeaderProps,
 	HeaderTitleProps,
 } from "@/types";
-import Image from "next/image";
 import { ViewContainer } from "./ui/view-container";
 
 const Header = ({ className, children, ...props }: HeaderProps) => {
@@ -150,11 +150,11 @@ const HeaderImage = ({
 
 export {
 	Header,
-	HeaderContent,
-	HeaderEyebrow,
-	HeaderTitle,
 	HeaderAccent,
-	HeaderDescription,
+	HeaderContent,
 	HeaderCta,
+	HeaderDescription,
+	HeaderEyebrow,
 	HeaderImage,
+	HeaderTitle,
 };

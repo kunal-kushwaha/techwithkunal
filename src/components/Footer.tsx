@@ -1,9 +1,9 @@
+import Image from "next/image";
+import Link from "next/link";
 import { logoTypeLight } from "@/assets";
 import { FOOTER_LINKS } from "@/constants";
 import { cn } from "@/lib/utils";
 import type { FooterProps } from "@/types";
-import Image from "next/image";
-import Link from "next/link";
 import { ViewContainer } from "./ui/view-container";
 
 const Footer = ({ className, ...props }: FooterProps) => {
@@ -32,7 +32,7 @@ const Footer = ({ className, ...props }: FooterProps) => {
 					</div>
 					<div className="grid gap-5 grid-cols-2 md:grid-cols-3 w-full md:w-[70%] lg:w-[60%]">
 						{FOOTER_LINKS.map((section, key) => (
-							// biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
+							// biome-ignore lint/suspicious/noArrayIndexKey: static list that never reorders
 							<div key={key} className="space-y-4">
 								<h3 className="text-gray-400 font-mono font-normal text-xs uppercase tracking-[0.14em]">
 									{section.name}
@@ -40,7 +40,7 @@ const Footer = ({ className, ...props }: FooterProps) => {
 								<ul className="space-y-3">
 									{section.links.map((link, key) => (
 										<li
-											// biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
+											// biome-ignore lint/suspicious/noArrayIndexKey: static list that never reorders
 											key={key}
 											className="font-medium text-base"
 										>

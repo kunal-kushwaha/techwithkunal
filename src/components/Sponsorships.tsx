@@ -1,5 +1,3 @@
-import { cn } from "@/lib/utils";
-import type { SponsorshipsProps } from "@/types";
 import {
 	ArrowUpRight,
 	HeartHandshake,
@@ -8,6 +6,8 @@ import {
 	Zap,
 } from "lucide-react";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
+import type { SponsorshipsProps } from "@/types";
 import { buttonVariants } from "./ui/button";
 import { Reveal } from "./ui/reveal";
 import { SectionLabel } from "./ui/section-label";

@@ -1,6 +1,6 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 import type { PartnerData } from "@/types";
-import Image from "next/image";
 
 interface PartnerCardProps extends React.HTMLAttributes<HTMLElement> {
 	partner: PartnerData;

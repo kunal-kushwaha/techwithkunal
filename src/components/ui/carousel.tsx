@@ -135,11 +135,11 @@ const Carousel = React.forwardRef<
 					canScrollNext,
 				}}
 			>
+				{/* biome-ignore lint/a11y/useSemanticElements: shadcn carousel uses ARIA roles on divs */}
 				<div
 					ref={ref}
 					onKeyDownCapture={handleKeyDown}
 					className={cn("relative", className)}
-					// biome-ignore lint/a11y/useSemanticElements: <explanation>
 					role="region"
 					aria-roledescription="carousel"
 					{...props}
@@ -181,6 +181,7 @@ const CarouselItem = React.forwardRef<
 	const { orientation } = useCarousel();
 
 	return (
+		// biome-ignore lint/a11y/useSemanticElements: shadcn carousel uses ARIA roles on divs
 		<div
 			ref={ref}
 			role="group"
@@ -255,10 +256,10 @@ const CarouselNext = React.forwardRef<
 CarouselNext.displayName = "CarouselNext";
 
 export {
-	type CarouselApi,
 	Carousel,
+	type CarouselApi,
 	CarouselContent,
 	CarouselItem,
-	CarouselPrevious,
 	CarouselNext,
+	CarouselPrevious,
 };
