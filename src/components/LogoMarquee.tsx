@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
 	bootdevLogo,
 	kodecloudLogo,
@@ -9,7 +10,6 @@ import {
 	teleportLogo,
 	wilcoLogo,
 } from "@/assets/testimonials";
-import Image from "next/image";
 
 const logos = [
 	{ name: "Teleport", img: teleportLogo },

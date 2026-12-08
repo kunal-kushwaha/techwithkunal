@@ -1,13 +1,12 @@
 "use client";
+import { Cross2Icon, HamburgerMenuIcon } from "@radix-ui/react-icons";
+import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
-
 import { logoType } from "@/assets";
 import { NAV_LINKS } from "@/constants";
 import { cn } from "@/lib/utils";
 import type { NavbarProps } from "@/types";
-import { Cross2Icon, HamburgerMenuIcon } from "@radix-ui/react-icons";
-import Image from "next/image";
-import Link from "next/link";
 import { Button, buttonVariants } from "./ui/button";
 import { ViewContainer } from "./ui/view-container";
 

@@ -1,8 +1,8 @@
+import { ArrowUpRight, Play } from "lucide-react";
+import Link from "next/link";
 import { YOUTUBE_URL } from "@/constants";
 import { cn } from "@/lib/utils";
 import type { GeneralComponent } from "@/types";
-import { ArrowUpRight, Play } from "lucide-react";
-import Link from "next/link";
 import { buttonVariants } from "./ui/button";
 import { Reveal } from "./ui/reveal";
 import { SectionLabel } from "./ui/section-label";

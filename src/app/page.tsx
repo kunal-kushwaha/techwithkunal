@@ -1,3 +1,5 @@
+import { ArrowRight, Play } from "lucide-react";
+import Link from "next/link";
 import { header } from "@/assets";
 import {
 	Header,
@@ -13,16 +15,14 @@ import LogoMarquee from "@/components/LogoMarquee";
 import Newsletter from "@/components/Newsletter";
 import Partners from "@/components/Partners";
 import Sponsorships from "@/components/Sponsorships";
-import WeMakeDevs from "@/components/WeMakeDevs";
-import YouTube from "@/components/YouTube";
 import { buttonVariants } from "@/components/ui/button";
 import { CountUp } from "@/components/ui/count-up";
 import { Reveal } from "@/components/ui/reveal";
 import { ViewContainer } from "@/components/ui/view-container";
+import WeMakeDevs from "@/components/WeMakeDevs";
+import YouTube from "@/components/YouTube";
 import { STATS, WEMAKEDEVS_URL, YOUTUBE_URL } from "@/constants";
 import { cn } from "@/lib/utils";
-import { ArrowRight, Play } from "lucide-react";
-import Link from "next/link";
 
 const linkClass =
 	"font-medium text-gray-900 underline decoration-primary-500 decoration-1 underline-offset-4 transition-colors hover:text-primary-700";

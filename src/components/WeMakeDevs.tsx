@@ -1,8 +1,8 @@
+import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import { WEMAKEDEVS_URL } from "@/constants";
 import { cn } from "@/lib/utils";
 import type { GeneralComponent } from "@/types";
-import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
 import { buttonVariants } from "./ui/button";
 import { CountUp } from "./ui/count-up";
 import { Reveal } from "./ui/reveal";

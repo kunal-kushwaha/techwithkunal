@@ -1,5 +1,5 @@
-import { cn } from "@/lib/utils";
 import { forwardRef } from "react";
+import { cn } from "@/lib/utils";
 
 interface ViewContainerProps extends React.HTMLAttributes<HTMLDivElement> {}
 
@@ -23,6 +23,5 @@ const ViewContainer = forwardRef<HTMLDivElement, ViewContainerProps>(
 
 ViewContainer.displayName = "ViewContainer";
 
-export { ViewContainer };
-
 export type { ViewContainerProps };
+export { ViewContainer };

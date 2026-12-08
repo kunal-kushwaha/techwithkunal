@@ -1,7 +1,7 @@
 "use client";
 
-import { cn } from "@/lib/utils";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { cn } from "@/lib/utils";
 
 interface RevealProps extends React.HTMLAttributes<HTMLDivElement> {
 	/** Delay in ms before the element animates in, for staggering. */

@@ -1,7 +1,7 @@
 "use client";
 
-import { cn } from "@/lib/utils";
 import { useEffect, useRef, useState } from "react";
+import { cn } from "@/lib/utils";
 
 interface CountUpProps {
 	/** A value that starts with a number, e.g. "2M+", "200,000+" or "40". */

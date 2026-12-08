@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
 	bootdevAuthor,
 	bootdevLogo,
@@ -22,7 +23,6 @@ import {
 import { COLLAB_URL, CONTACT_EMAIL } from "@/constants";
 import { cn } from "@/lib/utils";
 import type { PartnerData } from "@/types";
-import Link from "next/link";
 import { PartnerCard } from "./PartnerCard";
 import { buttonVariants } from "./ui/button";
 import { Reveal } from "./ui/reveal";
